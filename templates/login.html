@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="login-panel">
+  <h2>Admin Access</h2>
+  <p>Enter the secret passcode to broadcast into the night.</p>
+  {% if error %}
+    <div class="flash warning">{{ error }}</div>
+  {% endif %}
+  <form method="post" class="login-form">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required>
+    <button type="submit">Enter</button>
+  </form>
+</section>
+{% endblock %}

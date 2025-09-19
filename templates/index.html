@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="intro">
+  <p>Welcome to my personal logbook from the void. Tune in for sporadic transmissions, midnight thoughts, and cosmic ramblings.</p>
+</section>
+
+{% for post in posts %}
+  <article class="post">
+    <h2 class="post-title">{{ post.title }}</h2>
+    <div class="post-meta">{{ post.created_at | nice_date }}</div>
+    <div class="post-body">{{ post.content | nl2br }}</div>
+  </article>
+{% else %}
+  <p class="empty-state">No entries yet. Check back after the next warp.</p>
+{% endfor %}
+{% endblock %}
