@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site_title }}{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="scanline"></div>
+    <header class="site-header">
+      <div class="wrapper">
+        <h1 class="logo"><a href="{{ url_for('index') }}">{{ site_title }}</a></h1>
+        <nav>
+          {% if admin_logged_in %}
+            <a href="{{ url_for('admin') }}" class="nav-link">Control Room</a>
+            <a href="{{ url_for('logout') }}" class="nav-link">Log out</a>
+          {% else %}
+            <a href="{{ url_for('admin') }}" class="nav-link">Admin</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-box">
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% if default_password %}
+        <div class="flash warning">Default admin password in use. Set BLOG_ADMIN_PASSWORD.</div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer wrapper">
+      <p>© {{ site_title }} · Crafted for late-night transmissions.</p>
+    </footer>
+  </body>
+</html>

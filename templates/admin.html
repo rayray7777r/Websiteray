@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="admin-panel">
+  <h2>Post to the ether</h2>
+  {% if error %}
+    <div class="flash warning">{{ error }}</div>
+  {% endif %}
+  <form method="post" class="admin-form">
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" required>
+
+    <label for="content">Content</label>
+    <textarea id="content" name="content" rows="10" required></textarea>
+
+    <button type="submit">Publish</button>
+  </form>
+</section>
+
+<section class="admin-recent">
+  <h3>Recent posts</h3>
+  {% if posts %}
+    <ul>
+      {% for post in posts[:5] %}
+        <li>
+          <strong>{{ post.title }}</strong>
+          <span class="post-meta">{{ post.created_at | nice_date }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No posts yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
